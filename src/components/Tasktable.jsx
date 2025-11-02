@@ -1,9 +1,9 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import React from "react";
+import { Link } from "react-router-dom";
 
 const TaskTable = ({ tasks, handleDelete }) => {
   return (
-    <table border="1" cellPadding="10" width="100%">
+    <table>
       <thead>
         <tr>
           <th>Title</th>
@@ -13,15 +13,28 @@ const TaskTable = ({ tasks, handleDelete }) => {
       </thead>
       <tbody>
         {tasks.length === 0 ? (
-          <tr><td colSpan="3">No tasks found</td></tr>
+          <tr>
+            <td colSpan="3" style={{ textAlign: "center", color: "#777" }}>
+              No tasks found
+            </td>
+          </tr>
         ) : (
           tasks.map((task) => (
             <tr key={task.id}>
               <td>{task.title}</td>
               <td>{task.dueDate}</td>
               <td>
-                <Link to={`/edit/${task.id}`}>Edit</Link> |{" "}
-                <button onClick={() => handleDelete(task.id)}>Delete</button>
+                <Link to={`/edit/${task.id}`}>
+                  <button style={{ backgroundColor: "#f57c00", marginRight: "8px" }}>
+                    Edit
+                  </button>
+                </Link>
+                <button
+                  style={{ backgroundColor: "#d32f2f" }}
+                  onClick={() => handleDelete(task.id)}
+                >
+                  Delete
+                </button>
               </td>
             </tr>
           ))

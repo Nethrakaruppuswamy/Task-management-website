@@ -1,17 +1,17 @@
-import React from 'react';
-
+import React from "react";
 const TaskForm = ({ formValues, handleChange, handleSubmit }) => {
   return (
     <form onSubmit={handleSubmit}>
-      <label>Title:</label>
+      <h3 style={{ color: "#4a148c", textAlign: "center" }}>Task Form</h3>
+      <label>Title</label>
       <input
         name="title"
         value={formValues.title}
         onChange={handleChange}
         required
       />
-      <br /><br />
-      <label>Due Date:</label>
+
+      <label>Due Date</label>
       <input
         type="date"
         name="dueDate"
@@ -19,8 +19,11 @@ const TaskForm = ({ formValues, handleChange, handleSubmit }) => {
         onChange={handleChange}
         required
       />
-      <br /><br />
-      <button type="submit">Save</button>
+
+      <br />
+      <button type="submit" style={{ marginTop: "10px", width: "100%" }}>
+        Save Task
+      </button>
     </form>
   );
 };
